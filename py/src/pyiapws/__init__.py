@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 #=======================================================================
 # MODULE: PYIAPWS
 #=======================================================================
@@ -26,7 +28,7 @@ rhoc_D2O = _iapws.rhoc_D2O
 # FUNCTION: MAIN()
 #-----------------------------------------------------------------------
 def main():
-    binary = Path(__file__).parent / "iapws"
+    binary = Path(__file__).parent / platform.system().lower() / "bin" / "iapws"
     if platform.system() == "Windows":
         binary = binary.with_suffix(".exe")
 

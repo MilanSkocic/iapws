@@ -38,6 +38,8 @@ __pycache__
 
 .DS_Store
 
+*.api
+
 py/wheelhouse/
 py/src/pyiapws/bin/
 py/src/pyiapws/include/
