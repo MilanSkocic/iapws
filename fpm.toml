@@ -33,7 +33,7 @@ main = "example.c"
 
 [dependencies]
 stdlib="*"
-ciaaw = {git="https://github.com/MilanSkocic/ciaaw", tag="1.3.3"}
+ciaaw = {git="https://github.com/MilanSkocic/ciaaw", tag="1.4.0"}
 
 [[test]]
 name = "tester"
