@@ -55,7 +55,7 @@ subroutine test_gases_H2O(error)
     type(error_type), allocatable, intent(out) :: error 
     
     character(len=5) :: value, expected
-    type(gas_type), pointer :: gases_list(:)
+    type(gas_t), pointer :: gases_list(:)
     integer(int32), parameter :: n = 14
     integer(int32) :: i
     
@@ -77,7 +77,7 @@ subroutine test_gases_D2O(error)
     type(error_type), allocatable, intent(out) :: error 
     
     character(len=5) :: value, expected
-    type(gas_type), pointer :: gases_list(:)
+    type(gas_t), pointer :: gases_list(:)
     integer(int32), parameter :: n = 7
     integer(int32) :: i
     
