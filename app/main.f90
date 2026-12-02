@@ -1,13 +1,15 @@
 program iapwscli
-    use iso_fortran_env, only: output_unit, error_unit
-    use M_CLI2, only: set_args, set_mode, iget, lget, get_args, dgets, &
-                      args=>unnamed, get_subcommand, set_mode
-    use stdlib_codata, only: Mu=>MOLAR_MASS_CONSTANT
-    use iapws
-    use iapws__common
-    use ciaaw, only: get_saw, get_naw
-    implicit none
+!{{{1
+use iso_fortran_env, only: output_unit, error_unit
+use M_CLI2, only: set_args, set_mode, iget, lget, get_args, dgets, &
+                  args=>unnamed, get_subcommand, set_mode
+use stdlib_codata, only: Mu=>MOLAR_MASS_CONSTANT
+use iapws
+use iapws__common
+use ciaaw, only: get_saw, get_naw
+implicit none
 
+    !{{{2
     character(len=*), parameter :: name="iapws"
     character(len=:),allocatable, target  :: help_text(:)
     character(len=:),allocatable, target  :: version_text(:)
@@ -49,7 +51,9 @@ program iapwscli
     M_SF6 = (M_S + 6*M_F) * Mu%value*1d3
     M_H2O = (2*M_H+M_O) * Mu%value*1d3
     M_D2O = (2*M_D+M_O) * Mu%value*1d3
+    !}}}
 
+    !{{{2
     version_text=[character(len=72) :: &
         name//' '//version(), &
         '', &
@@ -81,7 +85,9 @@ program iapwscli
         '  -h, --help                        Show help text and exit. ', &
         '  -v, --version                     Show version information and exit. ', &
         '                                                                      ' ]
+    !}}}
 
+    !{{{2
     call set_mode('strict')
     call set_mode('response_file')
     cmd = get_subcommand()
@@ -157,10 +163,12 @@ program iapwscli
             write(output_unit, '(A)') 'Enter a valid command. See --help.'
             stop
     end select
-
+    !}}}
+!}}}
 contains
 
 function get_mm(x)result(r)
+!{{{
     character(len=*), intent(in) :: x
     real(dp) :: r
     select case (trim(x))
@@ -201,14 +209,16 @@ function get_mm(x)result(r)
         case default
             r = 0.0_dp
     end select
-end function
+end function !}}}
 
-subroutine print_kh(T, f, gas, heavywater)
+subroutine print_kh(T, f, gas, heavywater) 
+!{{{
     real(dp), intent(in), contiguous :: T(:), f(:)
     character(len=*), intent(in), contiguous :: gas(:)
     integer, intent(in) :: heavywater
 
     real(dp), allocatable :: kr(:)
+    real(dp), allocatable :: x2(:)
     real(dp) :: M_solvent
     integer :: i,j,k
 
@@ -228,16 +238,18 @@ subroutine print_kh(T, f, gas, heavywater)
     write(output_unit, fmt) headers
 
     allocate(kr(size(T)))
+    allocate(x2(size(T)))
     do k=1, size(gas)
         call kh(T+zero_Celsius, trim(gas(k)), heavywater, kr)
         do i=1, size(T)
             do j=1, size(f)
+                x2(i) = f(j)/kr(i) * 1.0_dp/10.0_dp
                 write(s1, '(A5)') gas(k)
                 write(s2, '(F14.2)') T(i) 
                 write(s3, '(F14.3)') f(j) 
                 write(s4, '(SP, EN14.2)') kr(i) 
-                write(s5, '(SP, EN14.2)') 1/kr(i) * (f(j)/10.0_dp) ! x2
-                write(s6, '(SP, F14.2)') 1/kr(i) * get_mm(gas(k)) / M_solvent * 1d6 * (f(j)/10.0_dp) ! solubility in liquid
+                write(s5, '(SP, EN14.2)') x2(i)
+                write(s6, '(SP, F14.2)') x2(i)/(1-x2(i)) * get_mm(gas(k)) / M_solvent * 1d6 ! solubility in liquid
                 write(output_unit, fmt) &
                     adjustl(s1), &
                     adjustl(s2), &
@@ -249,9 +261,11 @@ subroutine print_kh(T, f, gas, heavywater)
         end do
     end do
     deallocate(kr)
-end subroutine
+    deallocate(x2)
+end subroutine!}}}
 
 subroutine print_kd(T, x2, gas, heavywater)
+!{{{
     real(dp), intent(in), contiguous :: T(:), x2(:)
     character(len=*), intent(in), contiguous :: gas(:)
     integer, intent(in) :: heavywater
@@ -294,9 +308,10 @@ subroutine print_kd(T, x2, gas, heavywater)
         end do
     end do
     deallocate(kr)
-end subroutine
+end subroutine !}}}
 
 subroutine print_psat(T)
+!{{{
     real(dp), intent(in), contiguous :: T(:)
     
     real(dp), allocatable :: p(:)
@@ -344,9 +359,10 @@ subroutine print_Tsat(p)
         write(output_unit, fmt) adjustl(s1), adjustl(s2)
     end do
     deallocate(T)
-end subroutine
+end subroutine !}}}
 
 subroutine print_wp(p, T)
+!{{{
     real(dp), intent(in), contiguous :: T(:)
     real(dp), intent(in), contiguous :: p(:)
     
@@ -416,6 +432,6 @@ subroutine print_wp(p, T)
     deallocate(cp)
     deallocate(cv)
     deallocate(w)
-end subroutine
+end subroutine !}}}
 
 end program
