@@ -1,13 +1,15 @@
 program iapwscli
-    use iso_fortran_env, only: output_unit, error_unit
-    use M_CLI2, only: set_args, set_mode, iget, lget, get_args, dgets, &
-                      args=>unnamed, get_subcommand, set_mode
-    use stdlib_codata, only: Mu=>MOLAR_MASS_CONSTANT
-    use iapws
-    use iapws__common
-    use ciaaw, only: get_saw, get_naw
-    implicit none
+!{{{1
+use iso_fortran_env, only: output_unit, error_unit
+use M_CLI2, only: set_args, set_mode, iget, lget, get_args, dgets, &
+                  args=>unnamed, get_subcommand, set_mode
+use stdlib_codata, only: Mu=>MOLAR_MASS_CONSTANT
+use iapws
+use iapws__common
+use ciaaw, only: get_saw, get_naw
+implicit none
 
+    !{{{2
     character(len=*), parameter :: name="iapws"
     character(len=:),allocatable, target  :: help_text(:)
     character(len=:),allocatable, target  :: version_text(:)
@@ -49,7 +51,9 @@ program iapwscli
     M_SF6 = (M_S + 6*M_F) * Mu%value*1d3
     M_H2O = (2*M_H+M_O) * Mu%value*1d3
     M_D2O = (2*M_D+M_O) * Mu%value*1d3
+    !}}}
 
+    !{{{2
     version_text=[character(len=72) :: &
         name//' '//version(), &
         '', &
@@ -81,7 +85,9 @@ program iapwscli
         '  -h, --help                        Show help text and exit. ', &
         '  -v, --version                     Show version information and exit. ', &
         '                                                                      ' ]
+    !}}}
 
+    !{{{2
     call set_mode('strict')
     call set_mode('response_file')
     cmd = get_subcommand()
@@ -157,9 +163,9 @@ program iapwscli
             write(output_unit, '(A)') 'Enter a valid command. See --help.'
             stop
     end select
-
+    !}}}
+!}}}
 contains
-
 
 function get_mm(x)result(r)
 !{{{
@@ -255,6 +261,7 @@ subroutine print_kh(T, f, gas, heavywater)
         end do
     end do
     deallocate(kr)
+    deallocate(x2)
 end subroutine!}}}
 
 subroutine print_kd(T, x2, gas, heavywater)
@@ -304,6 +311,7 @@ subroutine print_kd(T, x2, gas, heavywater)
 end subroutine !}}}
 
 subroutine print_psat(T)
+!{{{
     real(dp), intent(in), contiguous :: T(:)
     
     real(dp), allocatable :: p(:)
@@ -351,9 +359,10 @@ subroutine print_Tsat(p)
         write(output_unit, fmt) adjustl(s1), adjustl(s2)
     end do
     deallocate(T)
-end subroutine
+end subroutine !}}}
 
 subroutine print_wp(p, T)
+!{{{
     real(dp), intent(in), contiguous :: T(:)
     real(dp), intent(in), contiguous :: p(:)
     
@@ -423,6 +432,6 @@ subroutine print_wp(p, T)
     deallocate(cp)
     deallocate(cv)
     deallocate(w)
-end subroutine
+end subroutine !}}}
 
 end program
