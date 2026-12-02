@@ -160,7 +160,9 @@ program iapwscli
 
 contains
 
+
 function get_mm(x)result(r)
+!{{{
     character(len=*), intent(in) :: x
     real(dp) :: r
     select case (trim(x))
@@ -201,14 +203,16 @@ function get_mm(x)result(r)
         case default
             r = 0.0_dp
     end select
-end function
+end function !}}}
 
-subroutine print_kh(T, f, gas, heavywater)
+subroutine print_kh(T, f, gas, heavywater) 
+!{{{
     real(dp), intent(in), contiguous :: T(:), f(:)
     character(len=*), intent(in), contiguous :: gas(:)
     integer, intent(in) :: heavywater
 
     real(dp), allocatable :: kr(:)
+    real(dp), allocatable :: x2(:)
     real(dp) :: M_solvent
     integer :: i,j,k
 
@@ -228,16 +232,18 @@ subroutine print_kh(T, f, gas, heavywater)
     write(output_unit, fmt) headers
 
     allocate(kr(size(T)))
+    allocate(x2(size(T)))
     do k=1, size(gas)
         call kh(T+zero_Celsius, trim(gas(k)), heavywater, kr)
         do i=1, size(T)
             do j=1, size(f)
+                x2(i) = f(j)/kr(i) * 1.0_dp/10.0_dp
                 write(s1, '(A5)') gas(k)
                 write(s2, '(F14.2)') T(i) 
                 write(s3, '(F14.3)') f(j) 
                 write(s4, '(SP, EN14.2)') kr(i) 
-                write(s5, '(SP, EN14.2)') 1/kr(i) * (f(j)/10.0_dp) ! x2
-                write(s6, '(SP, F14.2)') 1/kr(i) * get_mm(gas(k)) / M_solvent * 1d6 * (f(j)/10.0_dp) ! solubility in liquid
+                write(s5, '(SP, EN14.2)') x2(i)
+                write(s6, '(SP, F14.2)') x2(i)/(1-x2(i)) * get_mm(gas(k)) / M_solvent * 1d6 ! solubility in liquid
                 write(output_unit, fmt) &
                     adjustl(s1), &
                     adjustl(s2), &
@@ -249,9 +255,10 @@ subroutine print_kh(T, f, gas, heavywater)
         end do
     end do
     deallocate(kr)
-end subroutine
+end subroutine!}}}
 
 subroutine print_kd(T, x2, gas, heavywater)
+!{{{
     real(dp), intent(in), contiguous :: T(:), x2(:)
     character(len=*), intent(in), contiguous :: gas(:)
     integer, intent(in) :: heavywater
@@ -294,7 +301,7 @@ subroutine print_kd(T, x2, gas, heavywater)
         end do
     end do
     deallocate(kr)
-end subroutine
+end subroutine !}}}
 
 subroutine print_psat(T)
     real(dp), intent(in), contiguous :: T(:)
