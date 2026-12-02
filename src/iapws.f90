@@ -45,7 +45,7 @@ character(len=:), allocatable, target :: f_gases_str
 type(cgas_t), allocatable, target :: c_gases(:)
 type(c_ptr_t), allocatable, target :: char_pp(:)
 character(len=:), allocatable, target :: c_gases_str
-character(len=*), parameter :: v = '0.8.0'
+character(len=*), parameter :: v = '0.8.1'
 character(len=:), allocatable, target :: vf
 character(len=:), allocatable, target :: vc
 !}}}

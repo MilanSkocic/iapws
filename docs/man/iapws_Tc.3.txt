@@ -45,4 +45,4 @@ SEE ALSO
      iapws_kd(3)  iapws_kw(3)  iapws_Tc(3)  iapws_pc(3)  ciaaw(3),  co‐
      data(3),
 
-0.8.0                       29 November 2026                iapws_Tc(3)
+0.8.1                       02 December 2026                iapws_Tc(3)
