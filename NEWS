@@ -1,6 +1,7 @@
-VERSION 0.8.1[dev]
+VERSION 0.8.1
   - Fix computation of x2 in ciaaw(1). Use not simplified formula for
     computing the solubility from kH.
+  - Increase ciaaw version to 1.4.1 in fpm.toml.
   - Code refactoring and cleaning.
 
 VERSION 0.8.0

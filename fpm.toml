@@ -34,7 +34,7 @@ main = "example.c"
 [dependencies]
 stdlib="*"
 M_CLI2 = {git="https://github.com/urbanjost/M_CLI2.git"}
-ciaaw = {git="https://github.com/MilanSkocic/ciaaw", tag="1.4.0"}
+ciaaw = {git="https://github.com/MilanSkocic/ciaaw", tag="1.4.1"}
 
 [[test]]
 name = "tester"
